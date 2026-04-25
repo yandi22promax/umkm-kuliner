@@ -1,0 +1,685 @@
+/* ============================================================
+   css/style.css
+   Stylesheet utama website UMKM Kuliner
+   ============================================================ */
+
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+/* --- CSS Variables (Tema Warna) --- */
+:root {
+  --merah:       #C0392B;
+  --merah-tua:   #96281B;
+  --emas:        #F39C12;
+  --emas-muda:   #FEF3DC;
+  --krem:        #FDF8F0;
+  --cokelat:     #5D4037;
+  --teks-gelap:  #1a1a1a;
+  --teks-abu:    #666;
+  --putih:       #fff;
+  --abu-muda:    #f5f5f5;
+  --bayangan:    0 4px 20px rgba(0,0,0,0.08);
+  --bayangan-md: 0 8px 30px rgba(0,0,0,0.12);
+  --radius:      14px;
+  --radius-sm:   8px;
+  --transisi:    0.25s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--krem);
+  color: var(--teks-gelap);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  background: var(--putih);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--merah);
+}
+
+.navbar-brand span { color: var(--emas); }
+
+.navbar-nav { display: flex; gap: 0.5rem; align-items: center; }
+
+.nav-link {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: var(--transisi);
+  color: var(--teks-gelap);
+}
+
+.nav-link:hover { background: var(--abu-muda); color: var(--merah); }
+
+/* Tombol keranjang */
+#btn-keranjang {
+  background: var(--merah);
+  color: var(--putih) !important;
+  border-radius: 50px;
+  padding: 0.5rem 1.2rem;
+  position: relative;
+}
+
+#btn-keranjang:hover { background: var(--merah-tua); }
+
+.keranjang-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  background: var(--emas);
+  color: var(--teks-gelap);
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  background: linear-gradient(135deg, var(--merah) 0%, var(--merah-tua) 60%, #2C0A0A 100%);
+  color: var(--putih);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(243,156,18,0.15) 0%, transparent 70%);
+  top: -150px; right: -100px;
+  border-radius: 50%;
+}
+
+.hero-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+#hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+#hero h1 span { color: var(--emas); }
+
+#hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+
+.btn-hero {
+  background: var(--emas);
+  color: var(--teks-gelap);
+  padding: 0.85rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transisi);
+  display: inline-block;
+}
+
+.btn-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(243,156,18,0.4);
+}
+
+/* ============================================================
+   SECTION MENU
+   ============================================================ */
+#menu { padding: 4rem 2rem; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-title h2 { font-size: 2rem; color: var(--merah); }
+.section-title p  { color: var(--teks-abu); margin-top: 0.3rem; }
+
+/* Filter Kategori */
+.filter-kategori {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.btn-filter {
+  padding: 0.5rem 1.3rem;
+  border-radius: 50px;
+  border: 2px solid var(--merah);
+  background: transparent;
+  color: var(--merah);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transisi);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-filter:hover,
+.btn-filter.aktif {
+  background: var(--merah);
+  color: var(--putih);
+}
+
+/* Grid Menu */
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Card Menu */
+.card-menu {
+  background: var(--putih);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--bayangan);
+  transition: var(--transisi);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-menu:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--bayangan-md);
+}
+
+.card-menu-img {
+  height: 160px;
+  background: linear-gradient(135deg, var(--emas-muda), #FDEBD0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.card-menu-body {
+  padding: 1.1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-menu-kategori {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--emas);
+  margin-bottom: 0.3rem;
+}
+
+.card-menu h3 {
+  font-size: 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--teks-gelap);
+}
+
+.card-menu p {
+  font-size: 0.8rem;
+  color: var(--teks-abu);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.card-menu-footer {
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f0f0f0;
+}
+
+.harga-menu {
+  font-weight: 800;
+  color: var(--merah);
+  font-size: 1.05rem;
+}
+
+.btn-tambah {
+  background: var(--merah);
+  color: var(--putih);
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transisi);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-tambah:hover { background: var(--merah-tua); }
+
+/* ============================================================
+   SIDEBAR KERANJANG
+   ============================================================ */
+.keranjang-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1500;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.keranjang-overlay.aktif { display: block; opacity: 1; }
+
+.keranjang-sidebar {
+  position: fixed;
+  top: 0; right: -420px;
+  width: 420px;
+  max-width: 100vw;
+  height: 100vh;
+  background: var(--putih);
+  z-index: 1600;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -5px 0 40px rgba(0,0,0,0.15);
+}
+
+.keranjang-sidebar.aktif { right: 0; }
+
+.keranjang-header {
+  padding: 1.5rem;
+  background: var(--merah);
+  color: var(--putih);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.keranjang-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+}
+
+.btn-tutup-keranjang {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: var(--putih);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transisi);
+}
+
+.btn-tutup-keranjang:hover { background: rgba(255,255,255,0.35); }
+
+.keranjang-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.2rem;
+}
+
+.keranjang-kosong {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--teks-abu);
+}
+
+.keranjang-kosong .ikon { font-size: 3.5rem; display: block; margin-bottom: 0.8rem; }
+
+/* Item dalam keranjang */
+.item-keranjang {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.item-keranjang-nama { flex: 1; font-weight: 600; font-size: 0.9rem; }
+.item-keranjang-harga { font-size: 0.8rem; color: var(--teks-abu); }
+
+.kontrol-jumlah {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-jumlah {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--merah);
+  background: transparent;
+  color: var(--merah);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  transition: var(--transisi);
+}
+
+.btn-jumlah:hover { background: var(--merah); color: var(--putih); }
+.angka-jumlah { font-weight: 700; font-size: 0.95rem; min-width: 20px; text-align: center; }
+
+.keranjang-footer {
+  padding: 1.2rem 1.5rem;
+  border-top: 2px solid #f0f0f0;
+  background: var(--putih);
+}
+
+.keranjang-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.keranjang-total span:last-child { color: var(--merah); }
+
+.btn-checkout {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--merah);
+  color: var(--putih);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transisi);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-checkout:hover { background: var(--merah-tua); }
+
+/* ============================================================
+   MODAL CHECKOUT
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay.aktif { display: flex; }
+
+.modal-box {
+  background: var(--putih);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--merah);
+  font-size: 1.4rem;
+}
+
+.modal-body { padding: 1.5rem; }
+
+/* Form Checkout */
+.form-group { margin-bottom: 1.1rem; }
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  color: var(--teks-gelap);
+}
+
+.form-group label .wajib { color: var(--merah); }
+
+.form-control {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: border-color 0.2s;
+  background: var(--putih);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--merah);
+}
+
+.form-control.error { border-color: var(--merah); }
+
+.pesan-error {
+  font-size: 0.75rem;
+  color: var(--merah);
+  margin-top: 0.3rem;
+  display: none;
+}
+
+/* Ringkasan pesanan di checkout */
+.ringkasan-pesanan {
+  background: var(--emas-muda);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.ringkasan-pesanan h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  color: var(--cokelat);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+}
+
+.ringkasan-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.2rem 0;
+}
+
+.ringkasan-total {
+  border-top: 1px solid #e8c87a;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  font-weight: 800;
+  color: var(--merah);
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-kirim {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--merah), var(--merah-tua));
+  color: var(--putih);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: var(--transisi);
+}
+
+.btn-kirim:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-kirim:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ============================================================
+   MODAL SUKSES
+   ============================================================ */
+.sukses-box {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.sukses-ikon { font-size: 5rem; display: block; margin-bottom: 1rem; }
+.sukses-box h3 { font-size: 1.6rem; color: var(--merah); margin-bottom: 0.5rem; }
+.sukses-box p { color: var(--teks-abu); font-size: 0.95rem; }
+.kode-pesanan-display {
+  background: var(--emas-muda);
+  border: 2px dashed var(--emas);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--merah);
+  margin: 1rem 0;
+  letter-spacing: 2px;
+}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+.loader-container {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+}
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid #f0f0f0;
+  border-top-color: var(--merah);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--teks-gelap);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+}
+
+footer strong { color: var(--emas); }
+
+/* ============================================================
+   NOTIFIKASI TOAST
+   ============================================================ */
+#toast-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--teks-gelap);
+  color: var(--putih);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: fadeToast 3s ease forwards;
+  border-left: 4px solid var(--emas);
+}
+
+@keyframes fadeToast {
+  0%   { opacity: 0; transform: translateY(10px); }
+  15%  { opacity: 1; transform: translateY(0);    }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ============================================================
+   RESPONSIF MOBILE
+   ============================================================ */
+@media (max-width: 768px) {
+  .navbar { padding: 0 1rem; }
+  .navbar-nav .nav-link:not(#btn-keranjang) { display: none; }
+  #hero { padding: 3rem 1rem; }
+  #menu  { padding: 2.5rem 1rem; }
+  .grid-menu { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  .keranjang-sidebar { width: 100%; }
+  .card-menu-img { height: 120px; font-size: 3rem; }
+}
